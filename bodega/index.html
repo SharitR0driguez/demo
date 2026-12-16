@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- generado por venta/generar.mjs · 2026-12-16T05:51:18.264Z · negocio: bodega -->
+<!-- generado por venta/generar.mjs · 2026-12-16T05:58:09.984Z · negocio: bodega -->
 <!--
   catalogo/index.html — catálogo + carrito + pedido por WhatsApp
   Un solo archivo, cero dependencias, cero servidor. Abre con doble clic.
@@ -42,9 +42,12 @@
     border-bottom:1px solid var(--line2);padding-bottom:1px;
   }
   main{padding:14px 16px}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
-  @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+  /* pantallas grandes: el contenido se centra y la rejilla no estira las tarjetas */
+  @media(min-width:1160px){
+    header{padding-left:calc((100% - 1128px) / 2);padding-right:calc((100% - 1128px) / 2)}
+    main{padding-left:calc((100% - 1128px) / 2);padding-right:calc((100% - 1128px) / 2)}
+  }
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:2px;
     overflow:hidden;display:flex;flex-direction:column;
