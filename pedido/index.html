@@ -1,0 +1,319 @@
+<!doctype html>
+<!--
+  publicar/site/pedido/index.html — formulario de autoservicio
+  El negocio llena sus datos, ve su catálogo armado y el pedido llega al
+  WhatsApp del vendedor. Nadie tiene que salir a buscar a nadie:
+  el que quiere, pide.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0f12">
+<title>Pide tu catálogo · pedido automático a WhatsApp</title>
+<style>
+  :root{ --bg:#0e0f12; --card:#171a20; --card2:#1e232b; --line:#262c36;
+         --txt:#eef1f5; --dim:#98a2b3; --accent:#22c55e; --accent-txt:#04120a; --bad:#ef4444; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:26px}
+  header{padding:26px 18px 6px;max-width:760px;margin:0 auto}
+  .kicker{display:inline-block;background:#16321f;color:#5ee08a;border:1px solid #1f4a2e;
+    font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    padding:5px 10px;border-radius:99px}
+  h1{margin:12px 0 6px;font-size:24px;line-height:1.2;letter-spacing:-.4px}
+  .lead{color:var(--dim);font-size:14.5px;margin:0}
+  main{max-width:760px;margin:0 auto;padding:16px 18px 0}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .box h2{margin:0 0 12px;font-size:15px}
+  .box h2 small{color:var(--dim);font-weight:500;font-size:12.5px;display:block;margin-top:2px}
+  .field{margin:10px 0}
+  .field label{display:block;font-size:11.5px;color:var(--dim);font-weight:700;
+    text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+  input,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+    border-radius:11px;padding:12px;font:inherit;font-size:15px}
+  input:focus,select:focus{outline:0;border-color:#3a4a5e}
+  .hint{font-size:12px;color:var(--dim);margin-top:5px}
+  .row2{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:end}
+  .plist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .phead{display:grid;grid-template-columns:1fr 84px 34px;gap:8px;
+    font-size:11px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .prow{display:grid;grid-template-columns:1fr 84px 34px;gap:8px;align-items:center}
+  .prow input{padding:10px;font-size:14.5px}
+  .del{width:34px;height:38px;border:1px solid var(--line);background:var(--card2);color:var(--dim);
+    border-radius:9px;font-size:18px;line-height:1;cursor:pointer}
+  .add{margin-top:10px;width:100%;padding:11px;border-radius:11px;border:1px dashed #39434f;
+    background:transparent;color:var(--dim);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+  .add:hover{border-color:var(--accent);color:var(--accent)}
+  .preview{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:4px}
+  .pv-name{font-weight:700;font-size:16px}
+  .pv-sub{color:var(--dim);font-size:12.5px;margin-bottom:10px}
+  .pv-item{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;
+    padding:6px 0;border-bottom:1px solid #2a3140}
+  .pv-item:last-child{border-bottom:0}
+  .pv-item b{color:var(--accent)}
+  .pv-empty{color:var(--dim);font-size:13px;padding:10px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  td{padding:7px 4px;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;white-space:nowrap}
+  td b{color:var(--accent)}
+  .btn{display:block;width:100%;border:0;border-radius:13px;font:inherit;font-weight:800;
+    font-size:15.5px;padding:15px;cursor:pointer;background:var(--accent);color:var(--accent-txt);margin-top:4px}
+  .btn:active{transform:scale(.99)}
+  .btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:700;font-size:14px;padding:13px}
+  .err{display:none;color:var(--bad);font-size:13.5px;margin-top:10px}
+  footer{max-width:760px;margin:0 auto;padding:16px 18px 0;color:var(--dim);font-size:12px}
+  .flash{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--accent);
+    color:var(--accent-txt);font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:11px;
+    opacity:0;transition:.25s;pointer-events:none;z-index:99}
+  .flash.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="kicker">autoservicio</span>
+  <h1>Pide tu catálogo y quedan tus datos listos</h1>
+  <p class="lead">Llena lo tuyo, mira cómo queda, y el pedido me llega al WhatsApp ya completo.
+  No hay que instalar nada ni crear cuenta.</p>
+</header>
+
+<main>
+
+  <div class="box">
+    <h2>1 · Tu negocio</h2>
+    <div class="field">
+      <label for="biz">Nombre del negocio *</label>
+      <input id="biz" placeholder="Bodega La Esquina" autocomplete="organization">
+    </div>
+    <div class="field">
+      <label for="wa">Tu WhatsApp *</label>
+      <input id="wa" inputmode="numeric" placeholder="584121234567">
+      <div class="hint">Con código de país, solo números. Ej: 58 + 412 + 1234567.</div>
+    </div>
+    <div class="field">
+      <label for="sub">Lo que quieres que diga arriba</label>
+      <input id="sub" placeholder="Delivery en 45 min · Pago Móvil, Binance o efectivo">
+    </div>
+    <div class="field">
+      <label for="plan">Paquete</label>
+      <select id="plan">
+        <option value="basico">Básico — $120 (hasta 20 productos)</option>
+        <option value="completo">Completo — $250 (hasta 60 productos, dominio, mapa)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>2 · Tus productos <small>Los primeros 5 bastan para arrancar. El resto lo completamos después.</small></h2>
+    <div class="phead">
+      <div>Producto</div><div>Precio</div><div></div>
+    </div>
+    <div class="plist" id="plist"></div>
+    <button class="add" id="add">+ Agregar otro producto</button>
+  </div>
+
+  <div class="box">
+    <h2>3 · Cómo se va a ver</h2>
+    <div class="preview">
+      <div class="pv-name" id="pvName">Tu negocio</div>
+      <div class="pv-sub" id="pvSub">La línea de arriba aparece aquí</div>
+      <div id="pvItems"><div class="pv-empty">Agrega un producto para verlo aquí.</div></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>4 · Confirmar</h2>
+    <table>
+      <tr><td>Paquete</td><td id="tPlan"><b>Básico — $120</b></td></tr>
+      <tr><td>Adelanto para empezar (50%)</td><td id="tDep"><b>$60</b></td></tr>
+      <tr><td>Se paga al verlo funcionando</td><td id="tRest">$60</td></tr>
+    </table>
+    <div class="err" id="err"></div>
+    <button class="btn" id="send">Pedir por WhatsApp</button>
+    <button class="btn ghost" id="copy" style="margin-top:8px">Copiar mis datos (para el que lo arma)</button>
+  </div>
+
+</main>
+
+<footer>
+  Los datos que escribes no se guardan en ningún servidor: salen en el mensaje de WhatsApp
+  que tú envías. Esta página es un archivo estático.
+</footer>
+
+<div class="flash" id="flash"></div>
+
+<script>
+const SELLER_WA = "584120705314";   // el WhatsApp del que vende
+const $ = (s) => document.querySelector(s);
+const money = (n) => "$" + n.toFixed(2).replace(/\.00$/, "");
+
+let rows = 5;
+
+function flash(msg) {
+  const f = $("#flash");
+  f.textContent = msg;
+  f.classList.add("on");
+  setTimeout(() => f.classList.remove("on"), 1600);
+}
+
+function makeRow(i) {
+  const div = document.createElement("div");
+  div.className = "prow";
+  div.innerHTML =
+    `<input class="pname" placeholder="Producto ${i + 1}" aria-label="Producto ${i + 1}">
+     <input class="pprice" placeholder="0.00" inputmode="decimal" aria-label="Precio ${i + 1}">
+     <button class="del" title="Quitar" aria-label="Quitar producto">×</button>`;
+  div.querySelector(".del").addEventListener("click", () => {
+    if (document.querySelectorAll(".prow").length > 1) {
+      div.remove();
+      render();
+    }
+  });
+  div.querySelectorAll("input").forEach((el) => el.addEventListener("input", render));
+  return div;
+}
+
+function readProducts() {
+  return [...document.querySelectorAll(".prow")]
+    .map((r, i) => {
+      const name = r.querySelector(".pname").value.trim();
+      const raw = r.querySelector(".pprice").value.replace(",", ".").trim();
+      const price = Number(raw);
+      return { id: "p" + (i + 1), name, price: Number.isFinite(price) ? price : 0, raw };
+    })
+    .filter((p) => p.name.length > 0);
+}
+
+function planInfo() {
+  return $("#plan").value === "completo"
+    ? { label: "Completo", price: 250, nombre: "Completo — $250" }
+    : { label: "Básico", price: 120, nombre: "Básico — $120" };
+}
+
+function render() {
+  const biz = $("#biz").value.trim();
+  const sub = $("#sub").value.trim();
+  const prods = readProducts();
+
+  $("#pvName").textContent = biz || "Tu negocio";
+  $("#pvSub").textContent = sub || "La línea de arriba aparece aquí";
+
+  const box = $("#pvItems");
+  if (!prods.length) {
+    box.innerHTML = '<div class="pv-empty">Agrega un producto para verlo aquí.</div>';
+  } else {
+    box.innerHTML = prods
+      .map((p) => `<div class="pv-item"><span>${p.name}</span><b>${p.price > 0 ? money(p.price) : "—"}</b></div>`)
+      .join("");
+  }
+
+  const plan = planInfo();
+  const dep = Math.round(plan.price / 2);
+  $("#tPlan").innerHTML = "<b>" + plan.nombre + "</b>";
+  $("#tDep").innerHTML = "<b>" + money(dep) + "</b>";
+  $("#tRest").textContent = money(plan.price - dep);
+}
+
+function normWa(raw) {
+  // 04121234567 (formato local) -> 584121234567 (formato internacional)
+  const d = String(raw).replace(/\D/g, "");
+  if (/^0\d{10}$/.test(d)) return "58" + d.slice(1);
+  return d;
+}
+
+function validate() {
+  const err = $("#err");
+  const biz = $("#biz").value.trim();
+  const wa = normWa($("#wa").value);
+  const prods = readProducts();
+
+  let msg = "";
+  if (biz.length < 2) msg = "Falta el nombre del negocio.";
+  else if (!/^(58\d{10}|\d{10,15})$/.test(wa)) msg = "Ese WhatsApp no sirve para el link. Escríbelo como 584121234567 (58 + 412 + 7 dígitos).";
+  else if (!prods.length) msg = "Agrega al menos un producto.";
+  else if (prods.some((p) => !(p.price > 0))) msg = "Hay un producto con nombre pero sin precio.";
+
+  if (msg) { err.textContent = msg; err.style.display = "block"; return null; }
+  err.style.display = "none";
+  if (wa !== $("#wa").value) $("#wa").value = wa;   // muestra el número ya corregido
+  return { biz, wa, sub: $("#sub").value.trim(), prods, plan: planInfo() };
+}
+
+function buildMessage(d) {
+  const lines = [];
+  lines.push("*PEDIDO DE CATÁLOGO*");
+  lines.push("");
+  lines.push("Negocio: " + d.biz);
+  lines.push("WhatsApp: " + d.wa);
+  if (d.sub) lines.push("Texto de arriba: " + d.sub);
+  lines.push("Paquete: " + d.plan.nombre);
+  lines.push("");
+  lines.push("Productos (" + d.prods.length + "):");
+  d.prods.forEach((p) => lines.push("• " + p.name + " — " + money(p.price)));
+  lines.push("");
+  lines.push("Adelanto: " + money(d.plan.price / 2) + " · resto al verlo funcionando");
+  return lines.join("\n");
+}
+
+function buildJSON(d) {
+  return JSON.stringify(
+    {
+      slug: d.biz.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "negocio",
+      name: d.biz,
+      subtitle: d.sub || "Pedidos por WhatsApp",
+      whatsapp: d.wa,
+      currency: "$",
+      products: d.prods.map((p, i) => ({ id: "p" + (i + 1), name: p.name, price: p.price, emoji: "📦" })),
+    },
+    null,
+    2
+  );
+}
+
+/* eventos */
+$("#plist").appendChild(makeRow(0));
+for (let i = 1; i < rows; i++) $("#plist").appendChild(makeRow(i));
+
+$("#add").addEventListener("click", () => {
+  const n = document.querySelectorAll(".prow").length;
+  if (n >= 60) { flash("60 es el máximo del paquete Completo"); return; }
+  $("#plist").appendChild(makeRow(n));
+  render();
+});
+
+["#biz", "#sub", "#wa", "#plan"].forEach((s) => $(s).addEventListener("input", render));
+$("#plan").addEventListener("change", render);
+
+$("#send").addEventListener("click", () => {
+  const d = validate();
+  if (!d) return;
+  const url = "https://wa.me/" + SELLER_WA + "?text=" + encodeURIComponent(buildMessage(d));
+  window.open(url, "_blank");
+});
+
+$("#copy").addEventListener("click", async () => {
+  const d = validate();
+  if (!d) return;
+  const text = buildJSON(d);
+  try {
+    await navigator.clipboard.writeText(text);
+    flash("JSON copiado");
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    flash("JSON copiado");
+  }
+});
+
+render();
+</script>
+</body>
+</html>
