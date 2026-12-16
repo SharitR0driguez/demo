@@ -9,18 +9,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#141210">
 <title>Pedir mi catálogo</title>
 <style>
   :root{
-    --paper:#f6f1e6;
-    --card:#fffdf6;
-    --tint:#efe7d4;
-    --ink:#1d1a15;
-    --ink2:#6b6355;
-    --line:#d9cfba;
-    --line2:#bfb198;
-    --accent:#a33a1c;
+    --paper:#141210;
+    --card:#1b1713;
+    --tint:#221c16;
+    --ink:#f1e9dc;
+    --ink2:#a89b88;
+    --line:#2b241d;
+    --line2:#3a3128;
+    --accent:#c8a15a;
+    --accent-ink:#141210;
     --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
@@ -28,67 +29,79 @@
   html,body{margin:0;padding:0}
   body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);
        padding-bottom:30px}
-  .wrap{max-width:620px;margin:0 auto;padding:0 18px}
+  .wrap{max-width:620px;margin:0 auto;padding:0 20px}
 
-  header{padding:30px 0 16px;border-bottom:1px solid var(--ink)}
-  .masthead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-  h1{margin:10px 0 6px;font-family:var(--serif);font-size:26px;line-height:1.14;font-weight:600}
-  .lead{color:var(--ink2);font-size:14.5px;margin:0}
+  header{padding:34px 0 20px;border-bottom:1px solid var(--line);position:relative}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+                background:linear-gradient(90deg,transparent,rgba(200,161,90,.45),transparent)}
+  .masthead{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:12px 0 8px;font-family:var(--serif);font-size:26px;line-height:1.15;
+     font-weight:400;letter-spacing:.01em}
+  .lead{color:var(--ink2);font-size:14px;margin:0}
 
-  section{margin-top:26px}
-  .step-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
-  .step-num{font-family:var(--serif);font-size:13px;color:var(--line2)}
-  .step-head h2{margin:0;font-family:var(--serif);font-size:18px;font-weight:600}
-  .step-head small{color:var(--ink2);font-size:12px;margin-left:auto}
+  section{margin-top:30px}
+  .step-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);
+             padding-bottom:7px}
+  .step-num{font-family:var(--serif);font-size:12.5px;color:#6f6252;letter-spacing:.06em}
+  .step-head h2{margin:0;font-family:var(--serif);font-size:18px;font-weight:400;
+                letter-spacing:.02em}
+  .step-head small{color:var(--ink2);font-size:11.5px;margin-left:auto;letter-spacing:.04em}
 
-  .field{margin:14px 0}
-  .field label{display:block;font-size:11px;color:var(--ink2);font-weight:600;
-               text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
-  input,select{width:100%;background:#fff;border:1px solid var(--line2);color:var(--ink);
+  .field{margin:16px 0}
+  .field label{display:block;font-size:10px;color:var(--ink2);font-weight:600;
+               text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px}
+  input,select{width:100%;background:var(--tint);border:1px solid var(--line2);color:var(--ink);
                border-radius:2px;padding:11px 12px;font:inherit;font-size:15px}
-  input:focus,select:focus{outline:0;border-color:var(--ink)}
-  input::placeholder{color:#a99f8c}
-  .hint{font-size:12px;color:var(--ink2);margin-top:5px}
+  input:focus,select:focus{outline:0;border-color:var(--accent)}
+  input::placeholder{color:#6f6455}
+  select{appearance:none;background-image:none}
+  .hint{font-size:11.5px;color:#8a7d6b;margin-top:6px;line-height:1.5}
 
   .phead{display:grid;grid-template-columns:1fr 84px 34px;gap:8px;
-         font-size:10.5px;color:var(--ink2);font-weight:600;text-transform:uppercase;
-         letter-spacing:.08em;padding:10px 0 4px}
+         font-size:10px;color:var(--ink2);font-weight:600;text-transform:uppercase;
+         letter-spacing:.12em;padding:14px 0 6px}
   .prow{display:grid;grid-template-columns:1fr 84px 34px;gap:8px;align-items:center;margin-bottom:7px}
   .prow input{padding:10px 11px;font-size:14.5px}
   .del{width:34px;height:38px;border:1px solid var(--line2);background:transparent;
-       color:var(--ink2);border-radius:2px;font-size:17px;line-height:1;cursor:pointer}
+       color:#8a7d6b;border-radius:2px;font-size:17px;line-height:1;cursor:pointer}
   .del:active{background:var(--tint)}
-  .add{margin-top:6px;width:100%;padding:10px;border-radius:2px;border:1px dashed var(--line2);
-       background:transparent;color:var(--ink2);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+  .add{margin-top:8px;width:100%;padding:11px;border-radius:2px;border:1px dashed var(--line2);
+       background:transparent;color:var(--ink2);font:inherit;font-weight:600;font-size:13px;
+       cursor:pointer;letter-spacing:.04em}
   .add:active{background:var(--tint)}
 
-  .receipt{background:var(--card);border:1px solid var(--line2);border-top:2px solid var(--ink);
-           padding:16px}
-  .pv-name{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.2}
-  .pv-sub{color:var(--ink2);font-size:12.5px;margin:2px 0 12px}
+  .receipt{background:var(--card);border:1px solid var(--line2);border-top:1px solid var(--accent);
+           padding:18px}
+  .pv-name{font-family:var(--serif);font-size:20px;font-weight:400;line-height:1.2;
+           letter-spacing:.01em}
+  .pv-sub{color:var(--ink2);font-size:12px;margin:3px 0 14px}
   .pv-item{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;
-           padding:6px 0;border-bottom:1px dotted var(--line)}
+           color:var(--ink2);padding:7px 0;border-bottom:1px dotted var(--line)}
   .pv-item:last-child{border-bottom:0}
-  .pv-item b{font-family:var(--serif);font-weight:600;font-variant-numeric:tabular-nums}
-  .pv-empty{color:var(--ink2);font-size:13px;padding:8px 0}
+  .pv-item b{font-family:var(--serif);font-weight:400;color:var(--ink);
+             font-variant-numeric:tabular-nums}
+  .pv-empty{color:#8a7d6b;font-size:12.5px;padding:8px 0}
 
-  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
-  td{padding:8px 0;border-bottom:1px dotted var(--line);color:var(--ink2)}
-  td:last-child{text-align:right;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
-  td b{font-family:var(--serif);font-weight:600;font-size:15px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  td{padding:9px 0;border-bottom:1px dotted var(--line);color:var(--ink2)}
+  td:last-child{text-align:right;white-space:nowrap;color:var(--ink);
+                font-variant-numeric:tabular-nums}
+  td b{font-family:var(--serif);font-weight:400;font-size:15px}
 
   .btn{display:block;width:100%;border:0;border-radius:2px;font:inherit;font-weight:600;
-       font-size:15px;padding:14px;cursor:pointer;background:var(--accent);color:#fff;margin-top:10px}
-  .btn:active{background:#8a2f16}
+       font-size:13px;padding:14px;cursor:pointer;background:var(--accent);
+       color:var(--accent-ink);margin-top:10px;letter-spacing:.06em;text-transform:uppercase}
+  .btn:active{background:#b08c48}
   .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);
-             font-weight:600;font-size:13.5px;padding:12px}
+             text-transform:none;letter-spacing:.02em;font-size:13px;padding:12px}
   .btn.ghost:active{background:var(--tint)}
-  .err{display:none;color:var(--accent);font-size:13.5px;margin-top:10px}
-  footer{max-width:620px;margin:0 auto;padding:20px 18px 0;color:var(--ink2);font-size:12px;
-         border-top:1px solid var(--line)}
-  .flash{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);
-         background:var(--ink);color:var(--paper);font-weight:600;font-size:13.5px;
-         padding:10px 16px;border-radius:2px;opacity:0;transition:.2s;pointer-events:none;z-index:99}
+  .err{display:none;color:#d98b6a;font-size:13px;margin-top:12px;line-height:1.5}
+  footer{max-width:620px;margin:0 auto;padding:22px 20px 0;color:#8a7d6b;font-size:11.5px;
+         border-top:1px solid var(--line);line-height:1.6}
+  .flash{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+         background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:13px;
+         padding:11px 18px;border-radius:2px;opacity:0;transition:.2s;pointer-events:none;z-index:99;
+         letter-spacing:.03em}
   .flash.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -139,7 +152,7 @@
 
   <section>
     <div class="step-head"><span class="step-num">03</span><h2>Cómo se va a ver</h2></div>
-    <div class="receipt" style="margin-top:12px">
+    <div class="receipt" style="margin-top:14px">
       <div class="pv-name" id="pvName">Tu negocio</div>
       <div class="pv-sub" id="pvSub">La línea de arriba aparece aquí</div>
       <div id="pvItems"><div class="pv-empty">Agrega un producto para verlo aquí.</div></div>

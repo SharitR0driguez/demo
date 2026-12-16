@@ -8,19 +8,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f1e6">
+<meta name="theme-color" content="#141210">
 <title>Catálogo con pedido por WhatsApp</title>
 <meta name="description" content="Catálogo con carrito y pedido automático a WhatsApp. Tres ejemplos en vivo y un formulario para pedir el tuyo.">
 <style>
   :root{
-    --paper:#f6f1e6;
-    --card:#fffdf6;
-    --tint:#efe7d4;
-    --ink:#1d1a15;
-    --ink2:#6b6355;
-    --line:#d9cfba;
-    --line2:#bfb198;
-    --accent:#a33a1c;
+    --paper:#141210;
+    --card:#1b1713;
+    --tint:#221c16;
+    --ink:#f1e9dc;
+    --ink2:#a89b88;
+    --line:#2b241d;
+    --line2:#3a3128;
+    --accent:#c8a15a;
+    --accent-ink:#141210;
     --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
@@ -28,51 +29,58 @@
   html,body{margin:0;padding:0}
   body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);
        display:flex;flex-direction:column;min-height:100vh}
-  .wrap{max-width:640px;margin:0 auto;width:100%;padding:0 20px}
+  .wrap{max-width:640px;margin:0 auto;width:100%;padding:0 22px}
 
-  header{padding:34px 0 18px;border-bottom:1px solid var(--ink)}
-  .masthead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-  h1{margin:10px 0 8px;font-family:var(--serif);font-size:29px;line-height:1.12;font-weight:600}
-  .lead{color:var(--ink2);font-size:15px;margin:0}
+  header{padding:38px 0 22px;border-bottom:1px solid var(--line);position:relative}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+                background:linear-gradient(90deg,transparent,rgba(200,161,90,.45),transparent)}
+  .masthead{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:12px 0 10px;font-family:var(--serif);font-size:30px;line-height:1.12;
+     font-weight:400;letter-spacing:.01em}
+  .lead{color:var(--ink2);font-size:14.5px;margin:0;max-width:48ch}
 
   main{flex:1;padding:6px 0 10px}
 
-  h2{font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.08em;
-     text-transform:uppercase;color:var(--ink2);margin:26px 0 2px}
+  h2{font-family:var(--serif);font-size:13px;font-weight:400;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--ink2);margin:30px 0 2px}
 
   .list{border-top:1px solid var(--line)}
-  a.item{display:flex;align-items:baseline;gap:12px;padding:14px 0;
+  a.item{display:flex;align-items:baseline;gap:14px;padding:16px 0;
          border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
   a.item:active{background:var(--tint)}
-  .num{font-family:var(--serif);font-size:13px;color:var(--line2);width:22px;flex:none}
+  .num{font-family:var(--serif);font-size:12.5px;color:#6f6252;width:22px;flex:none;
+       letter-spacing:.06em}
   .item-main{flex:1;min-width:0}
-  .item-name{font-family:var(--serif);font-size:18px;font-weight:600}
-  .item-desc{color:var(--ink2);font-size:13.5px;margin-top:1px}
-  .arrow{color:var(--accent);font-size:15px;flex:none}
+  .item-name{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.01em}
+  .item-desc{color:var(--ink2);font-size:13px;margin-top:2px}
+  .arrow{color:var(--accent);font-size:12px;flex:none;letter-spacing:.1em;text-transform:uppercase}
+  a.item:hover .arrow{text-decoration:underline}
 
-  .self{margin-top:26px;background:var(--card);border:1px solid var(--line2);
-        border-top:3px solid var(--accent);padding:18px}
-  .self .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-  .self h3{margin:6px 0 6px;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.2}
-  .self p{margin:0;color:var(--ink2);font-size:14px}
-  .self a.go{display:inline-block;margin-top:14px;background:var(--ink);color:var(--paper);
-             text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 16px;border-radius:2px}
-  .self a.go:active{background:#332e26}
+  .self{margin-top:30px;background:var(--card);border:1px solid var(--line2);
+        border-left:2px solid var(--accent);padding:20px}
+  .self .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .self h3{margin:8px 0 8px;font-family:var(--serif);font-size:21px;font-weight:400;
+           line-height:1.22}
+  .self p{margin:0;color:var(--ink2);font-size:13.5px}
+  .self a.go{display:inline-block;margin-top:16px;background:var(--accent);color:var(--accent-ink);
+             text-decoration:none;font-weight:600;font-size:13px;padding:12px 18px;border-radius:2px;
+             letter-spacing:.06em;text-transform:uppercase}
+  .self a.go:active{background:#b08c48}
 
   .steps{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-  .steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);
-            font-size:14px;color:var(--ink2)}
+  .steps li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);
+            font-size:13.5px;color:var(--ink2)}
   .steps b{color:var(--ink);font-weight:600}
-  .steps .n{font-family:var(--serif);color:var(--line2);width:20px;flex:none}
+  .steps .n{font-family:var(--serif);color:#6f6252;width:20px;flex:none}
 
-  .talk{margin-top:24px;padding-top:16px;border-top:1px solid var(--ink);
+  .talk{margin-top:28px;padding-top:18px;border-top:1px solid var(--line2);
         display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-  .talk span{font-size:14px;color:var(--ink2)}
-  .talk a{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none;
-          border-bottom:1px solid var(--accent);padding-bottom:1px}
+  .talk span{font-size:13.5px;color:var(--ink2)}
+  .talk a{color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none;
+          border-bottom:1px solid rgba(200,161,90,.5);padding-bottom:1px}
 
-  footer{padding:22px 0 30px;color:var(--ink2);font-size:12px;
-         border-top:1px solid var(--line);margin-top:10px}
+  footer{padding:24px 0 34px;color:#8a7d6b;font-size:11.5px;
+         border-top:1px solid var(--line);margin-top:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -88,7 +96,7 @@
 
 <main class="wrap">
 
-  <h2>Los tres de ejemplo</h2>
+  <h2>Tres ejemplos</h2>
   <div class="list">
     <a class="item" href="bodega/">
       <span class="num">01</span>
