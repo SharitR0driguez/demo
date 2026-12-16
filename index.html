@@ -8,110 +8,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e0f12">
-<title>Catálogos con pedido a WhatsApp · demos</title>
-<meta name="description" content="Catálogo con carrito y pedido automático a WhatsApp. Demos en vivo y formulario para pedir el tuyo.">
+<meta name="theme-color" content="#f6f1e6">
+<title>Catálogo con pedido por WhatsApp</title>
+<meta name="description" content="Catálogo con carrito y pedido automático a WhatsApp. Tres ejemplos en vivo y un formulario para pedir el tuyo.">
 <style>
-  :root{ --bg:#0e0f12; --card:#171a20; --card2:#1e232b; --line:#262c36;
-         --txt:#eef1f5; --dim:#98a2b3; --accent:#22c55e; --accent-txt:#04120a; }
+  :root{
+    --paper:#f6f1e6;
+    --card:#fffdf6;
+    --tint:#efe7d4;
+    --ink:#1d1a15;
+    --ink2:#6b6355;
+    --line:#d9cfba;
+    --line2:#bfb198;
+    --accent:#a33a1c;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);min-height:100vh;
-    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    display:flex;flex-direction:column}
-  header{padding:36px 20px 8px;max-width:900px;margin:0 auto;width:100%}
-  .kicker{display:inline-block;background:#16321f;color:#5ee08a;border:1px solid #1f4a2e;
-    font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
-    padding:5px 10px;border-radius:99px}
-  h1{margin:14px 0 6px;font-size:26px;line-height:1.2;letter-spacing:-.5px}
-  .lead{color:var(--dim);font-size:15px;margin:0;max-width:56ch}
-  main{padding:22px 20px 8px;max-width:900px;margin:0 auto;width:100%;flex:1}
-  .grid{display:grid;grid-template-columns:1fr;gap:12px}
-  @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
-  a.demo{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:16px;text-decoration:none;color:inherit;transition:.15s}
-  a.demo:hover{border-color:#3a4a5e;transform:translateY(-2px)}
-  .ico{font-size:32px;line-height:1}
-  .nm{font-weight:700;font-size:16px;margin:10px 0 3px}
-  .ds{color:var(--dim);font-size:13px;min-height:3.4em}
-  .go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--accent);
-    font-weight:700;font-size:13.5px}
-  .how{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-  .how h2{margin:0 0 8px;font-size:15px}
-  .how ol{margin:0;padding-left:20px;color:var(--dim);font-size:13.5px}
-  .how li{margin:5px 0}
-  .how b{color:var(--txt)}
-  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14.5px;
-    padding:13px 18px;border-radius:12px;background:var(--accent);color:var(--accent-txt)}
-  .btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
-  .self{margin-top:12px;display:block;background:linear-gradient(180deg,#152a1d,#171a20);
-    border:1px solid #1f4a2e;border-radius:16px;padding:16px;text-decoration:none;color:inherit}
-  .self:hover{border-color:#2f7048}
-  .self .tag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#5ee08a}
-  .self .tt{font-weight:800;font-size:17px;margin:6px 0 4px}
-  .self .dd{color:var(--dim);font-size:13.5px}
-  .self .ar{margin-top:10px;font-weight:700;font-size:13.5px;color:var(--accent)}
-  footer{max-width:900px;margin:0 auto;width:100%;padding:18px 20px 28px;color:var(--dim);font-size:12px}
+  body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);
+       display:flex;flex-direction:column;min-height:100vh}
+  .wrap{max-width:640px;margin:0 auto;width:100%;padding:0 20px}
+
+  header{padding:34px 0 18px;border-bottom:1px solid var(--ink)}
+  .masthead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+  h1{margin:10px 0 8px;font-family:var(--serif);font-size:29px;line-height:1.12;font-weight:600}
+  .lead{color:var(--ink2);font-size:15px;margin:0}
+
+  main{flex:1;padding:6px 0 10px}
+
+  h2{font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.08em;
+     text-transform:uppercase;color:var(--ink2);margin:26px 0 2px}
+
+  .list{border-top:1px solid var(--line)}
+  a.item{display:flex;align-items:baseline;gap:12px;padding:14px 0;
+         border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+  a.item:active{background:var(--tint)}
+  .num{font-family:var(--serif);font-size:13px;color:var(--line2);width:22px;flex:none}
+  .item-main{flex:1;min-width:0}
+  .item-name{font-family:var(--serif);font-size:18px;font-weight:600}
+  .item-desc{color:var(--ink2);font-size:13.5px;margin-top:1px}
+  .arrow{color:var(--accent);font-size:15px;flex:none}
+
+  .self{margin-top:26px;background:var(--card);border:1px solid var(--line2);
+        border-top:3px solid var(--accent);padding:18px}
+  .self .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .self h3{margin:6px 0 6px;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.2}
+  .self p{margin:0;color:var(--ink2);font-size:14px}
+  .self a.go{display:inline-block;margin-top:14px;background:var(--ink);color:var(--paper);
+             text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 16px;border-radius:2px}
+  .self a.go:active{background:#332e26}
+
+  .steps{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);
+            font-size:14px;color:var(--ink2)}
+  .steps b{color:var(--ink);font-weight:600}
+  .steps .n{font-family:var(--serif);color:var(--line2);width:20px;flex:none}
+
+  .talk{margin-top:24px;padding-top:16px;border-top:1px solid var(--ink);
+        display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .talk span{font-size:14px;color:var(--ink2)}
+  .talk a{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none;
+          border-bottom:1px solid var(--accent);padding-bottom:1px}
+
+  footer{padding:22px 0 30px;color:var(--ink2);font-size:12px;
+         border-top:1px solid var(--line);margin-top:10px}
 </style>
 </head>
 <body>
 
 <header>
-  <span class="kicker">demos en vivo</span>
-  <h1>Tu negocio, con el pedido ya armado</h1>
-  <p class="lead">El cliente elige, el total se calcula solo, y a ti te llega un mensaje con
-  qué quiere, cuánto es y a dónde va. Sin comisión, sin app que instalar, sin que el cliente
-  escriba ocho mensajes sueltos.</p>
+  <div class="wrap">
+    <div class="masthead">Catálogos para negocios · Caracas</div>
+    <h1>El pedido llega armado, no en ocho mensajes</h1>
+    <p class="lead">El cliente elige del catálogo, ve el total solo y te manda el pedido completo
+    con nombre, dirección y forma de pago. Sin comisión y sin instalar nada.</p>
+  </div>
 </header>
 
-<main>
-  <div class="grid">
-    <a class="demo" href="bodega/">
-      <div class="ico">🌽</div>
-      <div class="nm">Bodega</div>
-      <div class="ds">12 productos de mercado, delivery en 45 min, pago móvil o efectivo.</div>
-      <div class="go">Abrir demo →</div>
+<main class="wrap">
+
+  <h2>Los tres de ejemplo</h2>
+  <div class="list">
+    <a class="item" href="bodega/">
+      <span class="num">01</span>
+      <span class="item-main">
+        <span class="item-name">Bodega</span>
+        <div class="item-desc">12 productos de mercado. Delivery en 45 minutos.</div>
+      </span>
+      <span class="arrow">ver</span>
     </a>
-    <a class="demo" href="comida-casera/">
-      <div class="ico">🍛</div>
-      <div class="nm">Comida casera</div>
-      <div class="ds">Almuerzos con horario de pedido, platos del día y nota especial.</div>
-      <div class="go">Abrir demo →</div>
+    <a class="item" href="comida-casera/">
+      <span class="num">02</span>
+      <span class="item-main">
+        <span class="item-name">Comida casera</span>
+        <div class="item-desc">11 platos con horario de pedido y nota especial.</div>
+      </span>
+      <span class="arrow">ver</span>
     </a>
-    <a class="demo" href="ropa/">
-      <div class="ico">👕</div>
-      <div class="nm">Tienda de ropa</div>
-      <div class="ds">Tallas, catálogo por DM y envíos nacionales.</div>
-      <div class="go">Abrir demo →</div>
+    <a class="item" href="ropa/">
+      <span class="num">03</span>
+      <span class="item-main">
+        <span class="item-name">Tienda de ropa</span>
+        <div class="item-desc">11 artículos con tallas y envío nacional.</div>
+      </span>
+      <span class="arrow">ver</span>
     </a>
   </div>
 
-  <a class="self" href="pedido/">
+  <div class="self">
     <div class="tag">sin hablar con nadie</div>
-    <div class="tt">Pide el tuyo acá mismo</div>
-    <div class="dd">Pones el nombre de tu negocio, tu WhatsApp y cinco productos. Ves el catálogo
-    armándose mientras escribes y el pedido me llega completo.</div>
-    <div class="ar">Llenar mis datos →</div>
-  </a>
-
-  <div class="how">
-    <h2>Cómo funciona, en 3 pasos</h2>
-    <ol>
-      <li>El cliente agrega lo que quiere y ve el total actualizado.</li>
-      <li>Abre el pedido y escribe nombre y dirección. Nada más.</li>
-      <li>Te llega a tu WhatsApp con el detalle completo, listo para despachar.</li>
-    </ol>
-    <div class="cta">
-      <a class="btn" href="pedido/">Pedir mi catálogo</a>
-      <a class="btn ghost" href="https://wa.me/584120705314?text=Hola%2C%20vi%20los%20demos%20y%20quiero%20el%20m%C3%ADo">Hablar primero por WhatsApp</a>
-    </div>
+    <h3>Pide el tuyo aquí mismo</h3>
+    <p>Pones el nombre de tu negocio, tu WhatsApp y hasta cinco productos. Ves el catálogo
+    armándose mientras escribes, y el pedido me llega completo.</p>
+    <a class="go" href="pedido/">Llenar mis datos</a>
   </div>
+
+  <h2>Cómo funciona</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>El cliente agrega lo que quiere y el total se actualiza.</span></li>
+    <li><span class="n">2</span><span>Escribe <b>nombre y dirección</b>. Nada más.</span></li>
+    <li><span class="n">3</span><span>Te llega a tu WhatsApp con el detalle listo para despachar.</span></li>
+  </ol>
+
+  <div class="talk">
+    <span>¿Prefieres preguntar antes?</span>
+    <a href="https://wa.me/584120705314?text=Hola%2C%20vi%20los%20demos%20y%20quiero%20el%20m%C3%ADo">Escríbeme por WhatsApp</a>
+  </div>
+
 </main>
 
-<footer>
-  Demos con datos de ejemplo · hecho en 20 minutos por negocio. El catálogo de un negocio real
-  usa sus productos, sus precios y su número. Funciona sin internet en el teléfono.
+<footer class="wrap">
+  Demos con datos de ejemplo. El catálogo de un negocio real usa sus productos, sus precios
+  y su número. Abre sin internet en el teléfono.
 </footer>
 
 </body>

@@ -9,81 +9,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e0f12">
-<title>Pide tu catálogo · pedido automático a WhatsApp</title>
+<meta name="theme-color" content="#f6f1e6">
+<title>Pedir mi catálogo</title>
 <style>
-  :root{ --bg:#0e0f12; --card:#171a20; --card2:#1e232b; --line:#262c36;
-         --txt:#eef1f5; --dim:#98a2b3; --accent:#22c55e; --accent-txt:#04120a; --bad:#ef4444; }
+  :root{
+    --paper:#f6f1e6;
+    --card:#fffdf6;
+    --tint:#efe7d4;
+    --ink:#1d1a15;
+    --ink2:#6b6355;
+    --line:#d9cfba;
+    --line2:#bfb198;
+    --accent:#a33a1c;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);
-    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    padding-bottom:26px}
-  header{padding:26px 18px 6px;max-width:760px;margin:0 auto}
-  .kicker{display:inline-block;background:#16321f;color:#5ee08a;border:1px solid #1f4a2e;
-    font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
-    padding:5px 10px;border-radius:99px}
-  h1{margin:12px 0 6px;font-size:24px;line-height:1.2;letter-spacing:-.4px}
-  .lead{color:var(--dim);font-size:14.5px;margin:0}
-  main{max-width:760px;margin:0 auto;padding:16px 18px 0}
-  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-  .box h2{margin:0 0 12px;font-size:15px}
-  .box h2 small{color:var(--dim);font-weight:500;font-size:12.5px;display:block;margin-top:2px}
-  .field{margin:10px 0}
-  .field label{display:block;font-size:11.5px;color:var(--dim);font-weight:700;
-    text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
-  input,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);
-    border-radius:11px;padding:12px;font:inherit;font-size:15px}
-  input:focus,select:focus{outline:0;border-color:#3a4a5e}
-  .hint{font-size:12px;color:var(--dim);margin-top:5px}
-  .row2{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:end}
-  .plist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);
+       padding-bottom:30px}
+  .wrap{max-width:620px;margin:0 auto;padding:0 18px}
+
+  header{padding:30px 0 16px;border-bottom:1px solid var(--ink)}
+  .masthead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+  h1{margin:10px 0 6px;font-family:var(--serif);font-size:26px;line-height:1.14;font-weight:600}
+  .lead{color:var(--ink2);font-size:14.5px;margin:0}
+
+  section{margin-top:26px}
+  .step-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .step-num{font-family:var(--serif);font-size:13px;color:var(--line2)}
+  .step-head h2{margin:0;font-family:var(--serif);font-size:18px;font-weight:600}
+  .step-head small{color:var(--ink2);font-size:12px;margin-left:auto}
+
+  .field{margin:14px 0}
+  .field label{display:block;font-size:11px;color:var(--ink2);font-weight:600;
+               text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+  input,select{width:100%;background:#fff;border:1px solid var(--line2);color:var(--ink);
+               border-radius:2px;padding:11px 12px;font:inherit;font-size:15px}
+  input:focus,select:focus{outline:0;border-color:var(--ink)}
+  input::placeholder{color:#a99f8c}
+  .hint{font-size:12px;color:var(--ink2);margin-top:5px}
+
   .phead{display:grid;grid-template-columns:1fr 84px 34px;gap:8px;
-    font-size:11px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-  .prow{display:grid;grid-template-columns:1fr 84px 34px;gap:8px;align-items:center}
-  .prow input{padding:10px;font-size:14.5px}
-  .del{width:34px;height:38px;border:1px solid var(--line);background:var(--card2);color:var(--dim);
-    border-radius:9px;font-size:18px;line-height:1;cursor:pointer}
-  .add{margin-top:10px;width:100%;padding:11px;border-radius:11px;border:1px dashed #39434f;
-    background:transparent;color:var(--dim);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
-  .add:hover{border-color:var(--accent);color:var(--accent)}
-  .preview{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:4px}
-  .pv-name{font-weight:700;font-size:16px}
-  .pv-sub{color:var(--dim);font-size:12.5px;margin-bottom:10px}
+         font-size:10.5px;color:var(--ink2);font-weight:600;text-transform:uppercase;
+         letter-spacing:.08em;padding:10px 0 4px}
+  .prow{display:grid;grid-template-columns:1fr 84px 34px;gap:8px;align-items:center;margin-bottom:7px}
+  .prow input{padding:10px 11px;font-size:14.5px}
+  .del{width:34px;height:38px;border:1px solid var(--line2);background:transparent;
+       color:var(--ink2);border-radius:2px;font-size:17px;line-height:1;cursor:pointer}
+  .del:active{background:var(--tint)}
+  .add{margin-top:6px;width:100%;padding:10px;border-radius:2px;border:1px dashed var(--line2);
+       background:transparent;color:var(--ink2);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+  .add:active{background:var(--tint)}
+
+  .receipt{background:var(--card);border:1px solid var(--line2);border-top:2px solid var(--ink);
+           padding:16px}
+  .pv-name{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.2}
+  .pv-sub{color:var(--ink2);font-size:12.5px;margin:2px 0 12px}
   .pv-item{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;
-    padding:6px 0;border-bottom:1px solid #2a3140}
+           padding:6px 0;border-bottom:1px dotted var(--line)}
   .pv-item:last-child{border-bottom:0}
-  .pv-item b{color:var(--accent)}
-  .pv-empty{color:var(--dim);font-size:13px;padding:10px 0}
-  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
-  td{padding:7px 4px;border-bottom:1px solid var(--line)}
-  td:last-child{text-align:right;white-space:nowrap}
-  td b{color:var(--accent)}
-  .btn{display:block;width:100%;border:0;border-radius:13px;font:inherit;font-weight:800;
-    font-size:15.5px;padding:15px;cursor:pointer;background:var(--accent);color:var(--accent-txt);margin-top:4px}
-  .btn:active{transform:scale(.99)}
-  .btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:700;font-size:14px;padding:13px}
-  .err{display:none;color:var(--bad);font-size:13.5px;margin-top:10px}
-  footer{max-width:760px;margin:0 auto;padding:16px 18px 0;color:var(--dim);font-size:12px}
-  .flash{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--accent);
-    color:var(--accent-txt);font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:11px;
-    opacity:0;transition:.25s;pointer-events:none;z-index:99}
+  .pv-item b{font-family:var(--serif);font-weight:600;font-variant-numeric:tabular-nums}
+  .pv-empty{color:var(--ink2);font-size:13px;padding:8px 0}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  td{padding:8px 0;border-bottom:1px dotted var(--line);color:var(--ink2)}
+  td:last-child{text-align:right;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+  td b{font-family:var(--serif);font-weight:600;font-size:15px}
+
+  .btn{display:block;width:100%;border:0;border-radius:2px;font:inherit;font-weight:600;
+       font-size:15px;padding:14px;cursor:pointer;background:var(--accent);color:#fff;margin-top:10px}
+  .btn:active{background:#8a2f16}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);
+             font-weight:600;font-size:13.5px;padding:12px}
+  .btn.ghost:active{background:var(--tint)}
+  .err{display:none;color:var(--accent);font-size:13.5px;margin-top:10px}
+  footer{max-width:620px;margin:0 auto;padding:20px 18px 0;color:var(--ink2);font-size:12px;
+         border-top:1px solid var(--line)}
+  .flash{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);
+         background:var(--ink);color:var(--paper);font-weight:600;font-size:13.5px;
+         padding:10px 16px;border-radius:2px;opacity:0;transition:.2s;pointer-events:none;z-index:99}
   .flash.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 
 <header>
-  <span class="kicker">autoservicio</span>
-  <h1>Pide tu catálogo y quedan tus datos listos</h1>
-  <p class="lead">Llena lo tuyo, mira cómo queda, y el pedido me llega al WhatsApp ya completo.
-  No hay que instalar nada ni crear cuenta.</p>
+  <div class="wrap">
+    <div class="masthead">Pedido de catálogo</div>
+    <h1>Así se vería tu negocio</h1>
+    <p class="lead">Pon tu nombre, tu WhatsApp y cinco productos. Con eso ya funciona; lo demás se completa después.</p>
+  </div>
 </header>
 
-<main>
+<main class="wrap">
 
-  <div class="box">
-    <h2>1 · Tu negocio</h2>
+  <section>
+    <div class="step-head"><span class="step-num">01</span><h2>Tu negocio</h2></div>
     <div class="field">
       <label for="biz">Nombre del negocio *</label>
       <input id="biz" placeholder="Bodega La Esquina" autocomplete="organization">
@@ -91,56 +113,56 @@
     <div class="field">
       <label for="wa">Tu WhatsApp *</label>
       <input id="wa" inputmode="numeric" placeholder="584121234567">
-      <div class="hint">Con código de país, solo números. Ej: 58 + 412 + 1234567.</div>
+      <div class="hint">Con código de país, solo números. Si escribes 0412… lo paso a 58 solo.</div>
     </div>
     <div class="field">
       <label for="sub">Lo que quieres que diga arriba</label>
-      <input id="sub" placeholder="Delivery en 45 min · Pago Móvil, Binance o efectivo">
+      <input id="sub" placeholder="Delivery en 45 min · Pago Móvil o efectivo">
     </div>
     <div class="field">
       <label for="plan">Paquete</label>
       <select id="plan">
-        <option value="basico">Básico — $120 (hasta 20 productos)</option>
-        <option value="completo">Completo — $250 (hasta 60 productos, dominio, mapa)</option>
+        <option value="basico">Básico, $120 (hasta 20 productos)</option>
+        <option value="completo">Completo, $250 (hasta 60, dominio, mapa)</option>
       </select>
     </div>
-  </div>
+  </section>
 
-  <div class="box">
-    <h2>2 · Tus productos <small>Los primeros 5 bastan para arrancar. El resto lo completamos después.</small></h2>
+  <section>
+    <div class="step-head"><span class="step-num">02</span><h2>Tus productos</h2><small>5 bastan</small></div>
     <div class="phead">
       <div>Producto</div><div>Precio</div><div></div>
     </div>
     <div class="plist" id="plist"></div>
     <button class="add" id="add">+ Agregar otro producto</button>
-  </div>
+  </section>
 
-  <div class="box">
-    <h2>3 · Cómo se va a ver</h2>
-    <div class="preview">
+  <section>
+    <div class="step-head"><span class="step-num">03</span><h2>Cómo se va a ver</h2></div>
+    <div class="receipt" style="margin-top:12px">
       <div class="pv-name" id="pvName">Tu negocio</div>
       <div class="pv-sub" id="pvSub">La línea de arriba aparece aquí</div>
       <div id="pvItems"><div class="pv-empty">Agrega un producto para verlo aquí.</div></div>
     </div>
-  </div>
+  </section>
 
-  <div class="box">
-    <h2>4 · Confirmar</h2>
+  <section>
+    <div class="step-head"><span class="step-num">04</span><h2>Confirmar</h2></div>
     <table>
       <tr><td>Paquete</td><td id="tPlan"><b>Básico — $120</b></td></tr>
-      <tr><td>Adelanto para empezar (50%)</td><td id="tDep"><b>$60</b></td></tr>
-      <tr><td>Se paga al verlo funcionando</td><td id="tRest">$60</td></tr>
+      <tr><td>Adelanto para empezar (mitad)</td><td id="tDep"><b>$60</b></td></tr>
+      <tr><td>Al verlo funcionando</td><td id="tRest">$60</td></tr>
     </table>
     <div class="err" id="err"></div>
     <button class="btn" id="send">Pedir por WhatsApp</button>
-    <button class="btn ghost" id="copy" style="margin-top:8px">Copiar mis datos (para el que lo arma)</button>
-  </div>
+    <button class="btn ghost" id="copy">Copiar mis datos</button>
+  </section>
 
 </main>
 
 <footer>
-  Los datos que escribes no se guardan en ningún servidor: salen en el mensaje de WhatsApp
-  que tú envías. Esta página es un archivo estático.
+  Lo que escribes no se guarda en ningún servidor: sale en el mensaje de WhatsApp
+  que tú envías. Esta página es un archivo suelto.
 </footer>
 
 <div class="flash" id="flash"></div>
@@ -252,7 +274,7 @@ function buildMessage(d) {
   lines.push("Paquete: " + d.plan.nombre);
   lines.push("");
   lines.push("Productos (" + d.prods.length + "):");
-  d.prods.forEach((p) => lines.push("• " + p.name + " — " + money(p.price)));
+  d.prods.forEach((p) => lines.push("• " + p.name + " = " + money(p.price)));
   lines.push("");
   lines.push("Adelanto: " + money(d.plan.price / 2) + " · resto al verlo funcionando");
   return lines.join("\n");
